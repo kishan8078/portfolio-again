@@ -1,32 +1,37 @@
 import type { ReactNode } from 'react'
 
 const accents = {
-  neon: 'border-neon/40 text-neon',
-  flame: 'border-flame/40 text-flame',
+  amber: { text: 'text-amber-300', border: 'border-amber-300/40' },
+  cyan: { text: 'text-cyan-300', border: 'border-cyan-300/40' },
+  pink: { text: 'text-pink-300', border: 'border-pink-300/40' },
+  lime: { text: 'text-lime-300', border: 'border-lime-300/40' },
+  orange: { text: 'text-orange-300', border: 'border-orange-300/40' },
+  violet: { text: 'text-violet-300', border: 'border-violet-300/40' },
 }
+export type Accent = keyof typeof accents
 
-export function Panel({ children, accent = 'neon' }: { children: ReactNode; accent?: keyof typeof accents }) {
+export function Panel({
+  tag, title, accent = 'cyan', wide = false, children,
+}: { tag: string; title: string; accent?: Accent; wide?: boolean; children: ReactNode }) {
+  const a = accents[accent]
   return (
-    <div data-reveal className={`relative max-w-xl border bg-black/50 p-6 backdrop-blur-md ${accents[accent]}`}>
-      <span className="absolute -left-px -top-px h-3 w-3 border-l-2 border-t-2 border-current" />
-      <span className="absolute -right-px -bottom-px h-3 w-3 border-b-2 border-r-2 border-current" />
-      <div className="text-white/90">{children}</div>
+    <div
+      data-reveal
+      className={`w-full rounded-2xl border bg-slate-950/85 p-6 shadow-2xl backdrop-blur-xl md:p-8 ${a.border} ${wide ? 'max-w-2xl' : 'max-w-xl'}`}
+    >
+      <p className={`mb-2 font-display text-xs tracking-[0.3em] ${a.text}`}>{tag}</p>
+      <h2 className="mb-4 text-2xl font-bold text-white md:text-3xl">{title}</h2>
+      <div className="text-slate-200">{children}</div>
     </div>
   )
 }
 
 export function Chapter({
-  id,
-  align = 'left',
-  children,
-}: {
-  id: string
-  align?: 'left' | 'right' | 'center'
-  children: ReactNode
-}) {
-  const justify = { left: 'justify-start', right: 'justify-end', center: 'justify-center' }[align]
+  id, scene, align = 'left', children,
+}: { id: string; scene: number; align?: 'left' | 'right' | 'center'; children: ReactNode }) {
+  const j = { left: 'md:justify-start', right: 'md:justify-end', center: 'md:justify-center' }[align]
   return (
-    <section id={id} className={`flex min-h-screen items-center px-6 md:px-20 ${justify}`}>
+    <section id={id} data-scene={scene} className={`flex min-h-screen items-center justify-center px-5 md:px-20 ${j}`}>
       {children}
     </section>
   )

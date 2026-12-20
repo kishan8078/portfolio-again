@@ -1,4 +1,1 @@
-// Plain mutable object: read inside useFrame, no React re-renders
-export const scroll = {
-  progress: 0,
-};
+export const scroll = { scene: 0, local: 0 } // active scene, progress (0-1) inside it
