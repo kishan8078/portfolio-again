@@ -1,19 +1,46 @@
 import { Canvas } from '@react-three/fiber'
-import { Float, Stars } from '@react-three/drei'
+import { Stars } from '@react-three/drei'
+import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing'
+import CameraRig from './CameraRig'
+import Grid from './Grid'
+import Pillars from './Pillars'
+import Streaks from './Streaks'
+import Gate from './Gate'
+import Disc from './Disc'
 
 export default function Scene() {
   return (
-    <div className="fixed inset-0 -z-10">
-      <Canvas camera={{ position: [0, 0, 6], fov: 50 }} dpr={[1, 2]}>
-        <ambientLight intensity={0.6} />
-        <directionalLight position={[3, 3, 3]} intensity={1.2} />
-        <Stars radius={60} depth={40} count={2000} factor={3} fade />
-        <Float speed={2} rotationIntensity={1} floatIntensity={1.5}>
-          <mesh>
-            <icosahedronGeometry args={[1.2, 1]} />
-            <meshStandardMaterial color="#7c5cff" wireframe />
-          </mesh>
-        </Float>
+    <div className="fixed inset-0 z-0">
+      <Canvas
+        camera={{ fov: 55, near: 0.1, far: 400, position: [0, 2.2, 10] }}
+        dpr={[1, 1.75]}
+        gl={{ antialias: false, powerPreference: 'high-performance' }}
+      >
+        <color attach="background" args={['#02040a']} />
+        <fog attach="fog" args={['#02040a', 30, 150]} />
+
+        <ambientLight intensity={0.3} />
+        <directionalLight position={[5, 10, 5]} intensity={0.6} color="#7fdfff" />
+
+        <Stars radius={150} depth={50} count={1500} factor={4} fade />
+        <Grid />
+        <Pillars />
+        <Streaks />
+        <Disc />
+
+        {/* Portals between chapters. Orange brackets the music chapter */}
+        <Gate z={-5} />
+        <Gate z={-34} />
+        <Gate z={-63} />
+        <Gate z={-92} color="#ff6a00" />
+        <Gate z={-121} color="#ff6a00" />
+
+        <CameraRig />
+
+        <EffectComposer multisampling={0}>
+          <Bloom intensity={1.3} luminanceThreshold={1} luminanceSmoothing={0.2} mipmapBlur />
+          <Vignette offset={0.3} darkness={0.7} />
+        </EffectComposer>
       </Canvas>
     </div>
   )
