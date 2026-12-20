@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef } from 'react'
+import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Group, InstancedMesh, MathUtils, Object3D, PointLight } from 'three'
 import Sun from './Sun'

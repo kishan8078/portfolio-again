@@ -3,7 +3,7 @@ import { profile } from '../data/profile'
 
 export default function Projects() {
   return (
-    <Chapter id="projects" align="left">
+    <Chapter id="projects" scene={2} align="left">
       <Panel tag="03 · PROJECTS" title="Things I've shipped" accent="lime" wide>
         <div className="space-y-5">
           {profile.projects.map((p) => (

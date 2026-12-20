@@ -3,7 +3,7 @@ import { profile } from '../data/profile'
 
 export default function Hero() {
   return (
-    <Chapter id="hero" align="center">
+    <Chapter id="hero" scene={0} align="center">
       <div data-reveal className="rounded-3xl border border-white/15 bg-slate-950/80 px-8 py-10 text-center backdrop-blur-xl md:px-16">
         <p className="font-display text-xs tracking-[0.4em] text-amber-300">HELLO WORLD, I'M</p>
         <h1 className="my-3 bg-gradient-to-r from-amber-300 via-pink-400 to-cyan-300 bg-clip-text font-display text-5xl font-black text-transparent md:text-8xl">
